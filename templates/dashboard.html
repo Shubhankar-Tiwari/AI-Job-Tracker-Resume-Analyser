@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | AI Job Tracker</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<header style="display:flex;justify-content:space-between;align-items:center;padding:20px;background:#020617;">
+  <h2>AI Job Tracker</h2>
+  <a href="{{ url_for('logout') }}" style="color:#38bdf8;">Logout</a>
+</header>
+
+<!-- 🔔 REMINDERS -->
+{% if reminders %}
+<div class="card" style="margin:20px;border-left:4px solid #22c55e;">
+  <h3>⏰ Today’s Reminders</h3>
+  <ul>
+    {% for r in reminders %}
+      <li><strong>{{ r[0] }}</strong> — {{ r[1] }} ({{ r[2] }})</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<!-- 🧠 RESUME ANALYZER -->
+<div class="card" style="margin:20px;">
+  <h3>Resume Analyzer</h3>
+
+  <input type="file" id="resume">
+  <textarea id="jd" placeholder="Paste Job Description"></textarea>
+
+  <select id="role">
+    <option>Backend</option>
+    <option>Frontend</option>
+    <option>ML</option>
+  </select>
+
+  <button onclick="analyze()">Analyze Resume</button>
+  <pre id="result"></pre>
+</div>
+
+<!-- ➕ ADD JOB -->
+<div class="card" style="margin:20px;">
+  <h3>Add Job / Interview</h3>
+
+  <input id="company" placeholder="Company">
+  <input id="jobRole" placeholder="Role">
+
+  <select id="status">
+    <option>Applied</option>
+    <option>Interview</option>
+    <option>Rejected</option>
+  </select>
+
+  <input type="date" id="date">
+  <button onclick="addJob()">Save</button>
+</div>
+
+<!-- 📋 JOB TABLE -->
+<div class="card" style="margin:20px;">
+  <h3>Your Applications</h3>
+  <table border="1" width="100%" cellpadding="8">
+    <tr>
+      <th>Company</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Date</th>
+    </tr>
+    {% for job in jobs %}
+    <tr>
+      <td>{{ job[1] }}</td>
+      <td>{{ job[2] }}</td>
+      <td>{{ job[3] }}</td>
+      <td>{{ job[4] or "-" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<!-- 📊 GRAPH -->
+<div class="card" style="margin:20px;
